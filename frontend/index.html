@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeOS AI - Guided Learning Roadmaps</title>
+  <meta name="description" content="LifeOS AI is a structured learning roadmap platform. Track your progress, watch curated videos, and master tech skills at your own pace.">
+  <meta name="keywords" content="learning roadmap, programming, Python, web development, online courses, skill tracking">
+  <meta name="author" content="LifeOS AI">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LifeOS AI - Guided Learning Roadmaps">
+  <meta property="og:description" content="Structured learning paths to master programming and technology skills.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/styles.css">
+
+  <style>
+    /* Page-level animation for rows and hover effects */
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    .admin-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .topic-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 4px;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+    /* Grid helpers */
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr !important; }
+      .grid-3 { grid-template-columns: 1fr 1fr !important; }
+      .grid-4 { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 480px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navigation (injected by JS) -->
+    <div id="navbar-container"></div>
+
+    <!-- Main Content Area -->
+    <main id="app-main" class="main-content">
+      <!-- Loading state -->
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;gap:16px;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 0 30px rgba(99,102,241,0.5);animation:pulse 1.5s infinite;"></div>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Loading LifeOS AI...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Bootstrap -->
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
