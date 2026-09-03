@@ -3,37 +3,39 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette - Obsidian Dark Theme */
-  --bg-primary: #090d16;
-  --bg-secondary: #0f172a;
-  --bg-card: rgba(17, 24, 39, 0.75);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
-  --bg-glass: rgba(15, 23, 42, 0.65);
-  --bg-glass-card: rgba(26, 34, 52, 0.55);
-  --bg-input: rgba(15, 23, 42, 0.8);
+  /* Color Palette - Violet Spectrum Glass */
+  --bg-primary: #0d0b1d;
+  --bg-secondary: #17132d;
+  --bg-card: rgba(35, 27, 68, 0.58);
+  --bg-card-hover: rgba(53, 39, 96, 0.7);
+  --bg-glass: rgba(24, 18, 52, 0.58);
+  --bg-glass-card: rgba(42, 31, 78, 0.48);
+  --bg-input: rgba(13, 10, 32, 0.62);
 
   /* Borders & Dividers */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-card: rgba(255, 255, 255, 0.12);
-  --border-focus: rgba(99, 102, 241, 0.6);
-  --border-accent: rgba(139, 92, 246, 0.3);
+  --border-focus: rgba(129, 140, 248, 0.75);
+  --border-accent: rgba(192, 132, 252, 0.38);
 
   /* Primary Accent & Gradients */
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-light: #818cf8;
-  --primary-glow: rgba(99, 102, 241, 0.25);
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #c4b5fd;
+  --primary-glow: rgba(139, 92, 246, 0.3);
 
-  --secondary: #8b5cf6;
-  --cyan: #06b6d4;
+  --secondary: #3b82f6;
+  --cyan: #60a5fa;
+  --violet: #a855f7;
+  --pink: #ec4899;
   --emerald: #10b981;
   --amber: #f59e0b;
   --rose: #f43f5e;
 
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-  --gradient-accent: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  --gradient-card: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.5) 100%);
-  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15), transparent 70%);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 48%, #ec4899 100%);
+  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #a855f7 55%, #ec4899 100%);
+  --gradient-card: linear-gradient(145deg, rgba(84, 60, 148, 0.34) 0%, rgba(19, 14, 45, 0.46) 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.2), transparent 70%);
 
   /* Text Colors */
   --text-main: #f8fafc;
@@ -45,7 +47,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.35);
+  --shadow-glow: 0 0 25px rgba(139, 92, 246, 0.4);
   --shadow-glow-emerald: 0 0 20px rgba(16, 185, 129, 0.3);
 
   /* Typography */
@@ -88,10 +90,13 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   position: relative;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.05) 0px, transparent 60%);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(at 8% 4%, rgba(139, 92, 246, 0.22) 0, transparent 35%),
+    radial-gradient(at 92% 88%, rgba(236, 72, 153, 0.16) 0, transparent 38%),
+    linear-gradient(135deg, #0d0b1d 0%, #17132d 52%, #100c24 100%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
   background-attachment: fixed;
 }
 
@@ -100,7 +105,10 @@ a {
   text-decoration: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   font-size: inherit;
 }
@@ -132,9 +140,9 @@ button, input, select, textarea {
   top: 0;
   z-index: 100;
   height: var(--nav-height);
-  background: rgba(9, 13, 22, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(20, 15, 43, 0.62);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -257,7 +265,7 @@ button, input, select, textarea {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   border-color: var(--border-card);
   color: var(--text-main);
 }
@@ -326,10 +334,10 @@ button, input, select, textarea {
   background: var(--bg-glass-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
   padding: 24px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: all 0.3s ease;
 }
 
@@ -369,7 +377,7 @@ button, input, select, textarea {
   background: var(--gradient-primary);
   border-radius: var(--radius-full);
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
 }
 
 .progress-bar-fill.complete {
@@ -429,7 +437,9 @@ button, input, select, textarea {
   color: var(--text-secondary);
 }
 
-.form-input, .form-select, .form-textarea {
+.form-input,
+.form-select,
+.form-textarea {
   width: 100%;
   padding: 12px 16px;
   background: var(--bg-input);
@@ -439,14 +449,19 @@ button, input, select, textarea {
   font-size: 0.95rem;
   transition: all 0.2s ease;
   outline: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.form-input:focus, .form-select:focus, .form-textarea:focus {
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
   border-color: var(--primary-light);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
-.form-input::placeholder, .form-textarea::placeholder {
+.form-input::placeholder,
+.form-textarea::placeholder {
   color: var(--text-muted);
 }
 
@@ -457,9 +472,9 @@ button, input, select, textarea {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(2, 13, 17, 0.68);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -476,14 +491,16 @@ button, input, select, textarea {
 }
 
 .modal-card {
-  background: var(--bg-secondary);
+  background: rgba(24, 18, 52, 0.78);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-xl);
   width: 100%;
   max-width: 650px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transform: scale(0.95);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -528,7 +545,8 @@ button, input, select, textarea {
 
 .video-responsive-wrap {
   position: relative;
-  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  padding-bottom: 56.25%;
+  /* 16:9 aspect ratio */
   height: 0;
   overflow: hidden;
   background: #000;
@@ -564,8 +582,8 @@ button, input, select, textarea {
   max-width: 420px;
   padding: 14px 18px;
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(12px);
+  background: rgba(22, 16, 48, 0.78);
+  backdrop-filter: blur(20px) saturate(135%);
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-lg);
   display: flex;
@@ -581,6 +599,7 @@ button, input, select, textarea {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -604,9 +623,12 @@ button, input, select, textarea {
    ========================================================================== */
 
 @keyframes pulseGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
   }
+
   50% {
     box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
   }
@@ -651,10 +673,14 @@ button, input, select, textarea {
   .nav-links {
     display: none;
   }
+
   .main-content {
     padding: 20px 16px 60px;
   }
-  .grid-2, .grid-3, .grid-4 {
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
     grid-template-columns: 1fr !important;
   }
 }
