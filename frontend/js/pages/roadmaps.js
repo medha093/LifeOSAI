@@ -32,6 +32,12 @@ export async function renderRoadmapList() {
           </svg>
         </div>
       </div>
+          <div style="margin-top:20px;text-align:center;">
+          <button id="ai-roadmap-btn" class="btn btn-primary">
+            Generate Roadmap with AI
+          </button>
+        </div>
+      </div>
 
       <!-- Filters -->
       <div style="display:flex;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap;justify-content:center;">
@@ -59,7 +65,7 @@ export async function renderRoadmapList() {
 
       <!-- Roadmap Grid -->
       <div id="roadmaps-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;">
-        ${[1,2,3].map(() => `<div style="height:280px;background:var(--bg-glass-card);border-radius:16px;border:1px solid var(--border-card);"></div>`).join('')}
+        ${[1, 2, 3].map(() => `<div style="height:280px;background:var(--bg-glass-card);border-radius:16px;border:1px solid var(--border-card);"></div>`).join('')}
       </div>
     </div>
   `;
@@ -188,6 +194,39 @@ function renderRoadmapCard(rm) {
             ` : `<span class="badge badge-indigo" style="font-size:0.7rem;">Start Learning</span>`}
           </div>
         </div>
+        document.addEventListener('click', (e) => {
+  if (e.target.id === 'ai-roadmap-btn') {
+    const goal = prompt('What do you want to learn?');
+    if (!goal) return;
+
+    const level = prompt('What is your current level? (Beginner / Intermediate / Advanced)');
+    if (!level) return;
+
+    const hours = prompt('How many hours can you study per week?');
+    if (!hours) return;
+
+    generateAIRoadmap(goal, level, hours);
+  }
+});
+
+
+async function generateAIRoadmap(goal, level, hours) {
+  try {
+    const result = await api.generateRoadmap(
+      goal,
+      level,
+      Number(hours)
+    );
+
+    console.log('AI Roadmap:', result);
+
+    alert('AI Roadmap generated successfully! Check the console.');
+
+  } catch (error) {
+    console.error(error);
+    alert('Failed to generate roadmap.');
+  }
+} 
       </div>
     </a>
   `;

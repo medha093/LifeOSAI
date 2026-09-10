@@ -10,6 +10,7 @@ urlpatterns = [
     path('api/auth/', include('accounts.urls')),
     path('api/', include('roadmaps.urls')),
     path('api/', include('progress.urls')),
+    path('api/ai/', include('ai.urls')),
     
     # Admin User management API
     path('api/admin/users', AdminUserListView.as_view(), name='admin-user-list'),

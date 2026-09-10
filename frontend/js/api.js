@@ -238,6 +238,16 @@ class ApiClient {
       method: 'DELETE'
     });
   }
+  async generateRoadmap(goal, level, hoursPerWeek) {
+    return this.request('/ai/generate-roadmap/', {
+        method: 'POST',
+        body: JSON.stringify({
+            goal: goal,
+            level: level,
+            hours_per_week: hoursPerWeek
+        })
+    });
+}
 }
 
 export const api = new ApiClient();

@@ -4,6 +4,10 @@ Django settings for lifeos project.
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -31,6 +35,7 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'roadmaps.apps.RoadmapsConfig',
     'progress.apps.ProgressConfig',
+    'ai.apps.AiConfig',
 ]
 
 MIDDLEWARE = [
